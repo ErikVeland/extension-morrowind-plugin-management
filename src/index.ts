@@ -84,7 +84,7 @@ function refreshPlugins(api: types.IExtensionApi): Promise<void> {
 
   return fs.readdirAsync(path.join(discovery.path, 'Data Files'))
     .filter((fileName: string) =>
-              ['.esp', '.esm'].indexOf(path.extname(fileName).toLowerCase()) !== -1)
+      ['.esp', '.esm'].indexOf(path.extname(fileName).toLowerCase()) !== -1)
     .then(plugins =>
       readGameFiles(path.join(discovery.path, 'Morrowind.ini'))
         .then(gameFiles => ({ plugins, gameFiles })))
